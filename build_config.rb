@@ -2,10 +2,11 @@ require "picoruby/cloudflare/build"
 
 MRuby::CrossBuild.new("worker") do |conf|
   conf.cloudflare_worker! do |cf|
+    cf.picoruby_cloudflare_worker_wasm_revision = "0.11.0"
+
     # Optional overrides, applied before build setup:
     # cf.picoruby_cloudflare_worker_wasm_mgem_dir = "vendor/picoruby-cloudflare-worker-wasm"
     # cf.mruby_rack_mgem_dir = "vendor/mruby-rack"
-    # cf.picoruby_cloudflare_worker_wasm_revision = "<tag or commit SHA>"
     # cf.mruby_rack_mgem_revision = "<commit SHA>"
   end
 

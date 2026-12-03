@@ -21,7 +21,7 @@
   Rack `env["cloudflare.env"]`, for example
   `env["cloudflare.env"].CACHE_KV.get("key")`.
 
-The default Worker runtime (`0.10.0`) provides these resource bindings.
+The default Worker runtime (`0.11.0`) provides these resource bindings.
 
 | Binding | Ruby class |
 | --- | --- |

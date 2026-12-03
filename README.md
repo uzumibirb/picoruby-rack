@@ -68,7 +68,7 @@ configured by the template gem. Override those refs in the same block using
 `cf.picoruby_cloudflare_worker_wasm_revision` and `cf.mruby_rack_mgem_revision`.
 Directory attributes take precedence over revision attributes; relative paths
 are resolved against `build_config.rb`. These sources are not selected through
-environment variables. The Worker source is pinned by the template gem; see its README for the current revision.
+environment variables. This template pins the Worker runtime tag in `build_config.rb`.
 
 `build_config.rb` selects mrbgems and exports an ES module to `generated/worker/`.
 Do not edit generated files. The generated Wasm, JS and app bytecode are one unit;
@@ -84,7 +84,7 @@ These hooks require a Worker runtime with `handleRequestWithOptions` and ABI 8.
 
 ## Ruby APIs
 
-The template's default Worker runtime is `0.10.0`. Ruby code can make
+The template's default Worker runtime is `0.11.0`. Ruby code can make
 buffered HTTP(S) calls with `Cloudflare.fetch(url, method:, headers:, body:)`.
 The returned `Cloudflare::FetchResponse` exposes `status`, `headers`, and `body`.
 
@@ -101,7 +101,7 @@ decrypted = Crypto.decrypt(:AES_GCM, key, iv, encrypted)
 See the [Worker runtime docs](https://github.com/udzura/picoruby-cloudflare-worker-wasm/tree/master/docs)
 and [examples](https://github.com/udzura/picoruby-cloudflare-worker-wasm/tree/master/examples)
 for signatures, limits, and complete applications. Check each example's
-runtime revision when using APIs introduced after `0.10.0`.
+runtime revision when using APIs introduced after `0.11.0`.
 
 ### Resource bindings
 
